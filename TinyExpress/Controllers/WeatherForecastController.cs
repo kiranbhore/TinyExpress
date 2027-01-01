@@ -12,7 +12,7 @@ namespace TinyExpress.Controllers
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         ];
 
-        private static readonly List<Owner> Owners = new List<Owner>() { new Owner { Id = 1, Name = "Kiran Kisan Bhore", MobileNumber = "9199999999", Email = "kiranbhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" }, new Owner { Id = 2, Name = "Rajnandini Bhore", MobileNumber = "9188888888", Email = "rajnandinibhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" } };
+        private static readonly List<Owner> Owners = new List<Owner>() { new Owner { Id = 1, Name = "Kiran Bhore", MobileNumber = "9199999999", Email = "kiranbhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" }, new Owner { Id = 2, Name = "Rajnandini Bhore", MobileNumber = "9188888888", Email = "rajnandinibhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" } };
 
 
         [HttpGet("api/GetWeatherForecast")]
