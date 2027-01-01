@@ -27,7 +27,7 @@ namespace TinyExpress.Controllers
             .ToArray();
         }
 
-        [HttpGet("api/ownerdetails")]
+        [HttpGet("api/ownerdetails/{id}")]
         public async Task<ActionResult> GetOwnerDetails(int id)
         {
             var owner = Owners.Where(o => o.Id == id).FirstOrDefault();
