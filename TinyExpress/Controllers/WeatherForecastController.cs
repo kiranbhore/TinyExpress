@@ -12,6 +12,9 @@ namespace TinyExpress.Controllers
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         ];
 
+        private static readonly List<Owner> Owners = new List<Owner>() { new Owner { Id = 1, Name = "Kiran Bhore", MobileNumber = "9199999999", Email = "kiranbhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" }, new Owner { Id = 2, Name = "Rajnandini Bhore", MobileNumber = "9188888888", Email = "rajnandinibhore1234@gmail.com", Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045" } };
+
+
         [HttpGet("api/GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
@@ -25,17 +28,17 @@ namespace TinyExpress.Controllers
         }
 
         [HttpGet("api/ownerdetails")]
-        public async Task<ActionResult> GetOwnerDetails()
+        public async Task<ActionResult> GetOwnerDetails(int id)
         {
-            var owner = new Owner()
+            var owner = Owners.Where(o => o.Id == id).FirstOrDefault();
+            if(owner != null)
             {
-                Name = "Kiran And Rajnandini",
-                MobileNumber = "9199999999",
-                Email = "kiranbhore1234@gmail.com",
-                Address = "Flat No - 302, ASHMIT MANSION, Mohan Nagar CHS, Baner, Pune 411045"
-
-            };
-            return Ok(owner);
+                return Ok(owner);
+            }
+            else
+            {
+                return BadRequest("No Data Found");
+            }
         }
     }
 }
